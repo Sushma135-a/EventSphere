@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_BASE_URL from "./api";
 
 function Auth({ onAuth, onClose }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -24,7 +25,7 @@ function Auth({ onAuth, onClose }) {
       const endpoint = isLogin ? "login" : "register";
 
       const response = await fetch(
-        `http://localhost:5000/api/users/${endpoint}`,
+        `${API_BASE_URL}/api/users/${endpoint}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -79,15 +80,16 @@ function Auth({ onAuth, onClose }) {
                 onChange={handleChange}
                 required
               />
-<select
-  name="role"
-  value={form.role}
-  onChange={handleChange}
-  required
->
-  <option value="ATTENDEE">Attendee</option>
-  <option value="SPONSOR">Sponsor</option>
-</select>
+
+              <select
+                name="role"
+                value={form.role}
+                onChange={handleChange}
+                required
+              >
+                <option value="ATTENDEE">Attendee</option>
+                <option value="SPONSOR">Sponsor</option>
+              </select>
             </>
           )}
 
@@ -122,10 +124,12 @@ function Auth({ onAuth, onClose }) {
 
         <p className="auth-switch">
           {isLogin ? "Don't have an account?" : "Already registered?"}
-          <button onClick={() => {
-            setIsLogin(!isLogin);
-            setMessage("");
-          }}>
+          <button
+            onClick={() => {
+              setIsLogin(!isLogin);
+              setMessage("");
+            }}
+          >
             {isLogin ? "Register" : "Login"}
           </button>
         </p>

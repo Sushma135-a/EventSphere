@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Html5Qrcode } from "html5-qrcode";
+import API_BASE_URL from "./api";
 
 function QRScanner({ onClose }) {
     const scannerRef = useRef(null);
@@ -39,7 +40,7 @@ function QRScanner({ onClose }) {
                         await scannerRef.current.stop();
 
                         const response = await fetch(
-                            "http://localhost:5000/api/bookings/check-in",
+                            `${API_BASE_URL}/api/bookings/check-in`,
                             {
                                 method: "POST",
                                 headers: {

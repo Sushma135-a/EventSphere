@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import API_BASE_URL from "./api";
 
 import {
   BarChart,
@@ -9,6 +10,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
+
 import "./admin-dashboard.css";
 
 function AdminDashboard({ onLogout }) {
@@ -25,7 +27,7 @@ function AdminDashboard({ onLogout }) {
     const fetchOverview = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/admin-reports/overview",
+          `${API_BASE_URL}/api/admin-reports/overview`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -59,7 +61,7 @@ function AdminDashboard({ onLogout }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin-reports/${type}/2`,
+        `${API_BASE_URL}/api/admin-reports/${type}/2`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -83,7 +85,6 @@ function AdminDashboard({ onLogout }) {
 
   return (
     <div className="admin-dashboard">
-
       <header className="admin-header">
         <div>
           <h1>EventSphere Admin Dashboard</h1>
@@ -96,15 +97,12 @@ function AdminDashboard({ onLogout }) {
       </header>
 
       <section className="admin-overview">
-
         <h2>Admin Overview</h2>
 
         {overviewLoading ? (
           <p>Loading dashboard statistics...</p>
         ) : overview ? (
-
           <div className="overview-cards">
-
             <div className="overview-card">
               <h3>Total Events</h3>
               <p>{overview.total_events}</p>
@@ -126,15 +124,12 @@ function AdminDashboard({ onLogout }) {
                 ₹{Number(overview.total_revenue).toLocaleString("en-IN")}
               </p>
             </div>
-
           </div>
-
         ) : (
           <p>Unable to load dashboard statistics.</p>
         )}
 
         <div className="admin-buttons">
-
           <button onClick={() => fetchReport("sales-velocity")}>
             Sales Velocity Report
           </button>
@@ -142,90 +137,85 @@ function AdminDashboard({ onLogout }) {
           <button onClick={() => fetchReport("attendance")}>
             Attendance Report
           </button>
-
         </div>
-
       </section>
 
       <section className="admin-report">
-
         {loading && <p>Loading report...</p>}
 
         {error && <p className="admin-error">{error}</p>}
-{report && (
-  <>
-    <h2>
-      {reportType === "sales-velocity"
-        ? "Sales Velocity Report"
-        : "Attendance Report"}
-    </h2>
 
-    {reportType === "sales-velocity" && (
-      <div className="admin-chart">
-        <h3>Daily Ticket Sales</h3>
+        {report && (
+          <>
+            <h2>
+              {reportType === "sales-velocity"
+                ? "Sales Velocity Report"
+                : "Attendance Report"}
+            </h2>
 
-        <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={report.daily_sales || []}>
-            <CartesianGrid strokeDasharray="3 3" />
+            {reportType === "sales-velocity" && (
+              <div className="admin-chart">
+                <h3>Daily Ticket Sales</h3>
 
-            <XAxis dataKey="sale_date" />
-            <YAxis />
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={report.daily_sales || []}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="sale_date" />
+                    <YAxis />
+                    <Tooltip />
 
-            <Tooltip />
+                    <Bar
+                      dataKey="tickets_sold"
+                      fill="#38bdf8"
+                      name="Tickets Sold"
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            )}
 
-            <Bar
-              dataKey="tickets_sold"
-              fill="#38bdf8"
-              name="Tickets Sold"
-            />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    )}
-{reportType === "attendance" && (
-  <div className="admin-chart">
-    <h3>Attendance Overview - {report.event?.event_name}</h3>
+            {reportType === "attendance" && (
+              <div className="admin-chart">
+                <h3>Attendance Overview - {report.event?.event_name}</h3>
 
-    <ResponsiveContainer width="100%" height={300}>
-      <BarChart
-        data={[
-          {
-            category: "Checked In",
-            bookings: Number(report.checked_in_bookings)
-          },
-          {
-            category: "Pending",
-            bookings: Number(report.pending_bookings)
-          }
-        ]}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="category" />
-        <YAxis allowDecimals={false} />
-        <Tooltip />
-        <Bar
-          dataKey="bookings"
-          fill="#38bdf8"
-          name="Bookings"
-        />
-      </BarChart>
-    </ResponsiveContainer>
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart
+                    data={[
+                      {
+                        category: "Checked In",
+                        bookings: Number(report.checked_in_bookings)
+                      },
+                      {
+                        category: "Pending",
+                        bookings: Number(report.pending_bookings)
+                      }
+                    ]}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="category" />
+                    <YAxis allowDecimals={false} />
+                    <Tooltip />
 
-    <div className="attendance-summary">
-      <p>Total Bookings: {report.total_bookings}</p>
-      <p>Total Tickets: {report.total_tickets}</p>
-      <p>Checked In: {report.checked_in_bookings}</p>
-      <p>Pending: {report.pending_bookings}</p>
-      <p>Attendance: {report.attendance_percentage}%</p>
-    </div>
-  </div>
-)}
-   
-  </>
-)}
+                    <Bar
+                      dataKey="bookings"
+                      fill="#38bdf8"
+                      name="Bookings"
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
 
+                <div className="attendance-summary">
+                  <p>Total Bookings: {report.total_bookings}</p>
+                  <p>Total Tickets: {report.total_tickets}</p>
+                  <p>Checked In: {report.checked_in_bookings}</p>
+                  <p>Pending: {report.pending_bookings}</p>
+                  <p>Attendance: {report.attendance_percentage}%</p>
+                </div>
+              </div>
+            )}
+          </>
+        )}
       </section>
-
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import Auth from "./Auth";
+import API_BASE_URL from "./api";
 import { QRCodeCanvas } from "qrcode.react";
 import OrganiserDashboard from "./OrganiserDashboard";
 import AdminDashboard from "./AdminDashboard";
@@ -52,7 +53,7 @@ const handleViewDetails = async (event) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/tickets/event/${event.id}`
+      `${API_BASE_URL}/api/tickets/event/${event.id}`
     );
 
     const data = await response.json();
@@ -78,7 +79,7 @@ const handleOpenSeatMap = async (eventId) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/seat-maps/event/${eventId}`
+      `${API_BASE_URL}/api/seat-maps/event/${eventId}`
     );
 
     const data = await response.json();
@@ -106,7 +107,7 @@ const handleHoldSeats = async () => {
   try {
     for (const seatId of selectedSeats) {
       const response = await fetch(
-        "http://localhost:5000/api/seat-maps/hold-seat",
+        `${API_BASE_URL}/api/seat-maps/hold-seat`,
         {
           method: "POST",
           headers: {
@@ -127,7 +128,7 @@ const handleHoldSeats = async () => {
     setSeatMapMessage("Seats held successfully for 10 minutes!");
 
     const refreshResponse = await fetch(
-  `http://localhost:5000/api/seat-maps/event/${selectedEvent.id}`
+  `${API_BASE_URL}/api/seat-maps/event/${selectedEvent.id}`
 );
 
 const refreshData = await refreshResponse.json();
@@ -142,7 +143,7 @@ if (refreshResponse.ok) {
 const loadConfirmedBookings = async () => {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/bookings/my-bookings",
+      `${API_BASE_URL}/api/bookings/my-bookings`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`
@@ -178,7 +179,7 @@ const handleConfirmSeats = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/seat-maps/book-seats",
+      `${API_BASE_URL}/api/seat-maps/book-seats`,
       {
         method: "POST",
         headers: {
@@ -202,7 +203,7 @@ const handleConfirmSeats = async () => {
     setSelectedSeats([]);
 
     const refreshResponse = await fetch(
-      `http://localhost:5000/api/seat-maps/event/${selectedEvent.id}`
+      `${API_BASE_URL}/api/seat-maps/event/${selectedEvent.id}`
     );
 
     const refreshData = await refreshResponse.json();
@@ -236,7 +237,7 @@ const handlePayment = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/payments",
+      `${API_BASE_URL}/api/payments`,
       {
         method: "POST",
         headers: {
@@ -270,7 +271,7 @@ const handleMyBookings = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/bookings/my-bookings",
+      `${API_BASE_URL}/api/bookings/my-bookings`,
       {
         method: "GET",
         headers: {
@@ -299,7 +300,7 @@ const handleNotifications = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/attendee-notifications",
+      `${API_BASE_URL}/api/attendee-notifications`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -324,7 +325,7 @@ const handleNotifications = async () => {
 const handleMarkNotificationRead = async (id) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/attendee-notifications/${id}/read`,
+      `${API_BASE_URL}/api/attendee-notifications/${id}/read`,
       {
         method: "PUT",
         headers: {
@@ -384,7 +385,7 @@ const handleBookTickets = async () => {
     const ticket = selectedTickets[0];
 
     const response = await fetch(
-      "http://localhost:5000/api/bookings",
+      `${API_BASE_URL}/api/bookings`,
       {
         method: "POST",
         headers: {
@@ -423,7 +424,7 @@ setPaymentMessage("");
   }
 };
   useEffect(() => {
-    fetch("http://localhost:5000/api/events")
+    fetch(`${API_BASE_URL}/api/events`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to fetch events");

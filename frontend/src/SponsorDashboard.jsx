@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "./api";
 import "./sponsor-dashboard.css";
 
 function SponsorDashboard({ onLogout }) {
@@ -19,11 +20,11 @@ function SponsorDashboard({ onLogout }) {
     setLoading(true);
     try {
       const [p, a, d] = await Promise.all([
-        fetch("http://localhost:5000/api/sponsors/packages"),
-        fetch("http://localhost:5000/api/sponsors/my-applications", {
+        fetch(`${API_BASE_URL}/api/sponsors/packages`),
+        fetch(`${API_BASE_URL}/api/sponsors/my-applications`, {
           headers,
         }),
-        fetch("http://localhost:5000/api/sponsors/my-deliverables", {
+        fetch(`${API_BASE_URL}/api/sponsors/my-deliverables`, {
           headers,
         }),
       ]);
@@ -69,7 +70,7 @@ function SponsorDashboard({ onLogout }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/sponsors/applications",
+        `${API_BASE_URL}/api/sponsors/applications`,
         {
           method: "POST",
           headers,

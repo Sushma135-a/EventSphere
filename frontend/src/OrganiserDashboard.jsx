@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import API_BASE_URL from "./api";
 import QRScanner from "./QRScanner";
 import "./OrganiserDashboard.css";
 import "./dashboard.css";
@@ -75,7 +76,7 @@ const [deliverableForm, setDeliverableForm] = useState({
 const loadSponsorApplications = async () => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/sponsors/organiser-applications",
+            `${API_BASE_URL}/api/sponsors/organiser-applications`,
             {
                 headers: { Authorization: `Bearer ${token}` }
             }
@@ -97,7 +98,7 @@ const handleCreatePackage = async (e) => {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/sponsors/packages",
+            `${API_BASE_URL}/api/sponsors/packages`,
             {
                 method: "POST",
                 headers: {
@@ -136,7 +137,7 @@ const handleCreatePackage = async (e) => {
 const handleSponsorStatus = async (applicationId, status) => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/sponsors/applications/status",
+            `${API_BASE_URL}/api/sponsors/applications/status`,
             {
                 method: "PUT",
                 headers: {
@@ -167,7 +168,7 @@ const handleCreateDeliverable = async (e) => {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/sponsors/deliverables",
+            `${API_BASE_URL}/api/sponsors/deliverables`,
             {
                 method: "POST",
                 headers: {
@@ -197,7 +198,7 @@ const handleCreateDeliverable = async (e) => {
 // OPEN ORGANISER PROFILE
 const handleOpenProfile = async () => {
     try {
-        const response = await fetch("http://localhost:5000/api/users/profile", {
+        const response = await fetch(`${API_BASE_URL}/api/users/profile`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -244,7 +245,7 @@ const handleUpdateProfile = async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch("http://localhost:5000/api/users/profile", {
+        const response = await fetch(`${API_BASE_URL}/api/users/profile`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -294,7 +295,7 @@ const handleChangePassword = async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch("http://localhost:5000/api/users/change-password", {
+        const response = await fetch(`${API_BASE_URL}/api/users/change-password`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -351,8 +352,8 @@ const handleChangePassword = async (e) => {
     try {
       const response = await fetch(
         editingEventId
-          ? `http://localhost:5000/api/events/${editingEventId}`
-          : "http://localhost:5000/api/events",
+          ? `${API_BASE_URL}/api/events/${editingEventId}`
+          : `${API_BASE_URL}/api/events`,
         {
           method: editingEventId ? "PUT" : "POST",
           headers: {
@@ -429,7 +430,7 @@ const handleChangePassword = async (e) => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/events/${eventId}`,
+        `${API_BASE_URL}/api/events/${eventId}`,
         {
           method: "DELETE",
           headers: {
@@ -460,7 +461,7 @@ const handleChangePassword = async (e) => {
 const handleStatusChange = async (eventId, newStatus) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/events/${eventId}`,
+            `${API_BASE_URL}/api/events/${eventId}`,
             {
                 method: "PUT",
                 headers: {
@@ -501,7 +502,7 @@ const handleStatusChange = async (eventId, newStatus) => {
 
       try {
         const eventResponse = await fetch(
-          "http://localhost:5000/api/events",
+          `${API_BASE_URL}/api/events`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -530,7 +531,7 @@ const handleStatusChange = async (eventId, newStatus) => {
 
       try {
         const reportResponse = await fetch(
-          "http://localhost:5000/api/reports/ticket-sales",
+          `${API_BASE_URL}/api/reports/ticket-sales`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -560,7 +561,7 @@ useEffect(() => {
     const fetchNotifications = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/notifications",
+                `${API_BASE_URL}/api/notifications`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -700,7 +701,7 @@ const filteredEvents = events.filter((event) => {
                             onClick={async () => {
                                 try {
                                     const response = await fetch(
-                                        `http://localhost:5000/api/notifications/${notification.id}/read`,
+                                        `${API_BASE_URL}/api/notifications/${notification.id}/read`,
                                         {
                                             method: "PUT",
                                             headers: {
