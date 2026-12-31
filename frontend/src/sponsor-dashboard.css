@@ -1,0 +1,101 @@
+.sponsor-dashboard {
+  min-height: 100vh;
+  padding: 30px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+.sponsor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.sponsor-header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.sponsor-header p {
+  color: #94a3b8;
+}
+
+.sponsor-header button,
+.sponsor-card button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sponsor-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.sponsor-stats > div,
+.sponsor-card {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.sponsor-stats h3 {
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.sponsor-stats p {
+  font-size: 30px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.sponsor-section {
+  margin-bottom: 40px;
+}
+
+.sponsor-section h2 {
+  margin-bottom: 20px;
+}
+
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.sponsor-card h3 {
+  margin-bottom: 12px;
+}
+
+.sponsor-card p {
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+.sponsor-message {
+  background: #334155;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+  .sponsor-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsor-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,155 @@
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 35px;
+  background: #101020;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.admin-header h1 {
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.admin-header p {
+  color: #b8b8d1;
+}
+
+.admin-logout {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-logout:hover {
+  background: #dc2626;
+}
+
+.admin-overview {
+  margin-top: 25px;
+}
+
+.admin-buttons {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.admin-buttons button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #5145cd;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-buttons button:hover {
+  background: #7065ed;
+}
+
+.admin-report {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #202038;
+  overflow-x: auto;
+}
+
+.admin-report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-error {
+  color: #ff6b6b;
+}
+/* ADMIN OVERVIEW CARDS */
+
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.overview-card {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    padding: 28px;
+    border-radius: 14px;
+    color: white;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-6px);
+}
+
+.overview-card h3 {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.overview-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .overview-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .overview-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* ADMIN SALES ANALYTICS CHART */
+
+.admin-chart {
+    background: #1e293b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.admin-chart h3 {
+    color: #f8fafc;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+/* CHART RESPONSIVENESS */
+
+.admin-chart {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .admin-chart {
+        padding: 15px;
+    }
+}
