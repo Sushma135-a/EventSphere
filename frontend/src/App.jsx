@@ -462,22 +462,19 @@ return (
           <a href="#events">Explore Events</a>
           <a href="#about">About</a>
         </div>
-
-       <div className="nav-buttons">
+<div className="nav-buttons">
   {user ? (
     <>
-     <span>Hi, {user.full_name}</span>
+      <span>Hi, {user.full_name}</span>
 
-<button className="login-btn" onClick={handleNotifications}>
-  🔔 Notifications {unreadCount > 0 && `(${unreadCount})`}
-</button>
+      <button className="login-btn" onClick={handleNotifications}>
+        🔔 Notifications {unreadCount > 0 && `(${unreadCount})`}
+      </button>
 
-<button className="login-btn" onClick={handleMyBookings}>
-  My Bookings
-</button> <span>Hi, {user.full_name}</span>
       <button className="login-btn" onClick={handleMyBookings}>
-  My Bookings
-</button>
+        My Bookings
+      </button>
+
       <button className="login-btn" onClick={handleLogout}>
         Logout
       </button>
@@ -499,8 +496,9 @@ return (
       </button>
     </>
   )}
-  
 </div>
+  
+
       </nav>
 
       <section className="hero-section" id="home">
